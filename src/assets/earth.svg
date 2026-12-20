@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <defs>
+    <linearGradient id="ocean" x1="80" y1="55" x2="330" y2="365" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65D5B0"/><stop offset=".55" stop-color="#249B78"/><stop offset="1" stop-color="#12664F"/>
+    </linearGradient>
+    <linearGradient id="land" x1="100" y1="90" x2="320" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7F18B"/><stop offset="1" stop-color="#7DBD55"/>
+    </linearGradient>
+    <filter id="shadow" x="30" y="25" width="360" height="370" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="globe"><circle cx="210" cy="205" r="145"/></clipPath>
+  </defs>
+  <ellipse cx="210" cy="355" rx="125" ry="18" fill="#164F3B" opacity=".12" filter="url(#shadow)"/>
+  <circle cx="210" cy="205" r="158" fill="#A7E9C9" opacity=".2"/>
+  <circle cx="210" cy="205" r="145" fill="url(#ocean)"/>
+  <g clip-path="url(#globe)">
+    <path d="M94 132 121 104l38-10 25 15-7 22-26 7-12 25-30 6-21-16 6-21ZM180 158l24-18 27 7 14 22-12 23-4 38-19 33-13 43-24-16-6-43-19-26 6-35 26-28ZM248 102l32-18 43 13 15 27-18 21-31-4-14 18-25-13-2-24ZM282 215l34-14 29 17-3 31-31 15-27-20-2-29ZM112 257l28-14 25 12-9 24-30 12-18-14Z" fill="url(#land)"/>
+    <path d="M80 192c38-19 73-22 110-10 38 12 75 11 112-3 27-10 53-9 80 1" stroke="#C7F4DE" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+    <path d="M104 287c47 19 97 24 150 13 38-8 73-22 104-43" stroke="#C7F4DE" stroke-opacity=".25" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <circle cx="210" cy="205" r="145" stroke="#E4FFF1" stroke-opacity=".8" stroke-width="5"/>
+  <path d="M126 95c-25 26-41 61-44 100" stroke="white" stroke-opacity=".65" stroke-width="9" stroke-linecap="round"/>
+  <path d="m88 74 12-20 7 23 20 8-20 7-7 21-8-21-20-7 16-11Z" fill="#D9F28B"/>
+  <path d="m337 286 9-15 6 17 16 6-16 6-6 17-7-17-16-6 14-8Z" fill="#D9F28B"/>
+  <path d="M300 55c-14 19-16 38-5 56 14-8 23-21 26-40-5-7-12-12-21-16Z" fill="#72B96B"/>
+</svg>
