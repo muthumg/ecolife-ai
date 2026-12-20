@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import './App.css';
 
 function Navbar() {
@@ -77,25 +78,61 @@ function ImpactCards() {
   );
 }
 
+
 function DailyChallenge() {
+  const [status, setStatus] = useState<
+    'not-started' | 'active' | 'completed'
+  >('not-started');
+
+  function handleChallengeClick() {
+    if (status === 'not-started') {
+      setStatus('active');
+    } else if (status === 'active') {
+      setStatus('completed');
+    } else {
+      setStatus('not-started');
+    }
+  }
+
+  const buttonText = {
+    'not-started': 'Start challenge',
+    active: 'Mark as completed',
+    completed: 'Start again',
+  };
+
   return (
     <section className="challenge-card">
       <div>
         <p className="eyebrow">TODAY'S GREEN CHALLENGE</p>
+
         <h2>Carry a reusable water bottle</h2>
+
         <p>
           Avoid single-use plastic bottles by carrying
           your own reusable bottle today.
         </p>
-        <button className="secondary-button">
-          Start challenge
+
+        <p className="challenge-status">
+          {status === 'not-started' && 'Not started yet'}
+          {status === 'active' && 'Your challenge is in progress!'}
+          {status === 'completed' && '🎉 Challenge completed!'}
+        </p>
+
+        <button
+          className="secondary-button"
+          onClick={handleChallengeClick}
+        >
+          {buttonText[status]}
         </button>
       </div>
 
-      <div className="challenge-illustration">🚰</div>
+      <div className="challenge-illustration">
+        🚰
+      </div>
     </section>
   );
 }
+
 
 function App() {
   return (
