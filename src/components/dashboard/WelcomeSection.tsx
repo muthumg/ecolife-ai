@@ -1,11 +1,13 @@
 
 import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import earth from '../../assets/earth.svg';
 
 const EarthScene = lazy(() => import('./EarthScene/EarthScene'));
 
 export default function WelcomeSection() {
+  const [earthReady, setEarthReady] = useState(false);
+
   return (
     <section className="welcome" id="dashboard">
       <div className="welcome-copy">
@@ -38,15 +40,14 @@ export default function WelcomeSection() {
         <div className="orbit-spark spark-one">✦</div>
         <div className="orbit-spark spark-two">✧</div>
 
-        <Suspense
-          fallback={
-            <img
-              src={earth}
-              alt="Illustrated planet Earth"
-            />
-          }
-        >
-          <EarthScene />
+        <img
+          className={`earth-fallback ${earthReady ? 'earth-hidden' : ''}`}
+          src={earth}
+          alt="Illustrated planet Earth"
+        />
+
+        <Suspense fallback={null}>
+          <EarthScene onReady={() => setEarthReady(true)} />
         </Suspense>
 
         <div className="earth-caption">
